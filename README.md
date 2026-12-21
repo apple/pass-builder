@@ -19,7 +19,7 @@ Add Pass Builder to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/apple/PassBuilder.git", from: "0.1.0")
+    .package(url: "https://github.com/apple/pass-builder.git", from: "0.1.0")
 ]
 ```
 
@@ -29,7 +29,7 @@ Then add the library to your target's dependencies:
 .target(
     name: "MyApp",
     dependencies: [
-        .product(name: "PassBuilder", package: "PassBuilder")
+        .product(name: "PassBuilder", package: "pass-builder")
     ]
 )
 ```
