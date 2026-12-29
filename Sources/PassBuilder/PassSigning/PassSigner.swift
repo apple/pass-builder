@@ -127,10 +127,10 @@ public struct PassSigner: Sendable {
             originalContentsURL: nil
         )
 
-        // Clean up any working files when we exit.
-        defer { try? FileManager.default.removeItem(at: workingURL) }
-
         if options.contains(.zipOutput) {
+            // The compressed pass replaces the working directory.
+            defer { try? FileManager.default.removeItem(at: workingURL) }
+
             let passURL = try await compressBundle(at: workingURL)
             return passURL
         } else {
